@@ -48,8 +48,6 @@ else ifeq ($(PLATFORM),mac)
 	LOADBIN = -Wl,-rpath,@loader_path/./
 else ifeq ($(PLATFORM),freebsd)
 	PLATVER = -D __FREEBSD__
-	FILEEXT = so
-	LIBFLAG = -shared
 	LIBEX += -lrt -ldl -lpthread
 	LOADBIN = -Wl,-rpath=./,--disable-new-dtags
 	CC = clang++ -Wall -std=c++20 -fPIC
