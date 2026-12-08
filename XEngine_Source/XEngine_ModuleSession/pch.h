@@ -15,6 +15,7 @@
 #include <string.h>
 #include <string>
 #include <list>
+#include <mutex>
 #include <vector>
 #include <memory>
 #include <shared_mutex>
