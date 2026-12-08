@@ -75,34 +75,36 @@ bool CModuleSession_ProxyRule::ModuleSession_ProxyRule_Delete(LPCXSTR lpszIPAddr
 {
 	Session_IsErrorOccur = false;
 
-	if (NULL == lpszIPAddr)
-	{
-		Session_IsErrorOccur = true;
-		Session_dwErrorCode = ERROR_MODULE_SESSION_PROXY_PARAMENT;
-		return false;
-	}
 	std::unique_lock<std::shared_mutex> st_Lock(st_Locker);
 
-	auto stl_MapIterator = stl_MapProxyRule.find(lpszIPAddr);
-	if (stl_MapIterator != stl_MapProxyRule.end())
+	if (NULL == lpszIPAddr)
 	{
-		if (NULL == lpszUserAddr)
+		stl_MapProxyRule.clear();
+		stl_ListNodeAddr.clear();
+	}
+	else
+	{
+		auto stl_MapIterator = stl_MapProxyRule.find(lpszIPAddr);
+		if (stl_MapIterator != stl_MapProxyRule.end())
 		{
-			stl_MapProxyRule.erase(stl_MapIterator);
-			auto stl_Iterator = std::find(stl_ListNodeAddr.begin(), stl_ListNodeAddr.end(), lpszIPAddr);
-			if (stl_Iterator != stl_ListNodeAddr.end())
+			if (NULL == lpszUserAddr)
 			{
-				stl_ListNodeAddr.erase(stl_Iterator);
-			}
-		}
-		else
-		{
-			for (auto stl_ListIterator = stl_MapIterator->second.begin(); stl_ListIterator != stl_MapIterator->second.end(); stl_ListIterator++)
-			{
-				if (0 == _tcsxnicmp(lpszUserAddr, stl_ListIterator->tszIPAddr, _tcsxlen(lpszUserAddr)))
+				stl_MapProxyRule.erase(stl_MapIterator);
+				auto stl_Iterator = std::find(stl_ListNodeAddr.begin(), stl_ListNodeAddr.end(), lpszIPAddr);
+				if (stl_Iterator != stl_ListNodeAddr.end())
 				{
-					stl_MapIterator->second.erase(stl_ListIterator);
-					break;
+					stl_ListNodeAddr.erase(stl_Iterator);
+				}
+			}
+			else
+			{
+				for (auto stl_ListIterator = stl_MapIterator->second.begin(); stl_ListIterator != stl_MapIterator->second.end(); stl_ListIterator++)
+				{
+					if (0 == _tcsxnicmp(lpszUserAddr, stl_ListIterator->tszIPAddr, _tcsxlen(lpszUserAddr)))
+					{
+						stl_MapIterator->second.erase(stl_ListIterator);
+						break;
+					}
 				}
 			}
 		}

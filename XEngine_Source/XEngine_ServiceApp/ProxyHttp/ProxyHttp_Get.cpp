@@ -57,11 +57,14 @@ bool XEngine_ProxyHTTP_Get(LPCXSTR lpszClientAddr, LPCXSTR lpszAPIName, LPCXSTR 
 	}
 	else if (0 == _tcsxncmp(lpszAPIReload, lpszAPIName, _tcsxlen(lpszAPIReload)))
 	{
-		delete st_ProxyConfig.pStl_ListDestAddr;
-		delete st_ProxyConfig.pStl_ListRuleAddr;
 		//http://127.0.0.1:5400/api?function=reload&type=0
 		LPCXSTR lpszConfigProxy = _X("./XEngine_Config/XEngine_ProxyConfig.json");
 		ModuleConfigure_Json_ProxyFile(lpszConfigProxy, &st_ProxyConfig);
+		ModuleSession_ProxyRule_Delete(NULL);
+		for (auto stl_ListIterator = st_ProxyConfig.pStl_ListDestAddr->begin(); stl_ListIterator != st_ProxyConfig.pStl_ListDestAddr->end(); stl_ListIterator++)
+		{
+			ModuleSession_ProxyRule_Insert(stl_ListIterator->c_str());
+		}
 		ModuleProtocol_Packet_Comm(tszSDBuffer, &nSDLen);
 		XEngine_Network_Send(lpszClientAddr, tszSDBuffer, nSDLen, XENGINE_CLIENT_NETTYPE_HTTP);
 		XLOG_PRINT(xhLog, XENGINE_HELPCOMPONENTS_XLOG_IN_LOGLEVEL_WARN, _X("HTTP客户端:%s,发送重载配置请求成功"), lpszClientAddr);
