@@ -43,6 +43,10 @@ extern "C" bool ModuleProtocol_Packet_GetProxyRuleList(XCHAR* ptszMSGBuffer, int
 {
 	return m_ProtocolPacket.ModuleProtocol_Packet_GetProxyRuleList(ptszMSGBuffer, pInt_MSGLen, pppSt_IPCount, nListCount);
 }
+extern "C" bool ModuleProtocol_Packet_GetIPAddrList(XCHAR* ptszMSGBuffer, int* pInt_MSGLen, XCHAR*** pppSt_IPListAddr, int nListCount)
+{
+	return m_ProtocolPacket.ModuleProtocol_Packet_GetIPAddrList(ptszMSGBuffer, pInt_MSGLen, pppSt_IPListAddr, nListCount);
+}
 /************************************************************************/
 /*                        解析导出函数                                  */
 /************************************************************************/

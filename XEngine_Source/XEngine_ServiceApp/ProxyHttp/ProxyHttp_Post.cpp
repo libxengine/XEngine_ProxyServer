@@ -3,11 +3,11 @@
 bool XEngine_ProxyHTTP_Post(LPCXSTR lpszClientAddr, LPCXSTR lpszAPIName, LPCXSTR lpszAPIType, LPCXSTR lpszMsgBuffer, int nMsgLen)
 {
 	int nSDLen = 0;
-	LPCXSTR lpszAPIList = _X("list");
+	LPCXSTR lpszAPIInsert = _X("insert");
 
 	XCHAR tszSDBuffer[XPATH_8MAX] = {};
 
-	if (0 == _tcsxncmp(lpszAPIName, lpszAPIList, _tcsxlen(lpszAPIList)))
+	if (0 == _tcsxncmp(lpszAPIName, lpszAPIInsert, _tcsxlen(lpszAPIInsert)))
 	{
 
 	}
