@@ -25,6 +25,8 @@ using namespace std;
 #include <XEngine_Include/XEngine_BaseLib/BaseLib_Error.h>
 #include <XEngine_Include/XEngine_BaseLib/Algorithm_Define.h>
 #include <XEngine_Include/XEngine_BaseLib/Algorithm_Error.h>
+#include <XEngine_Include/XEngine_NetHelp/APIAddr_Define.h>
+#include <XEngine_Include/XEngine_NetHelp/APIAddr_Error.h>
 #include "ModuleSession_Define.h"
 #include "ModuleSession_Error.h"
 /********************************************************************
@@ -44,5 +46,6 @@ extern XLONG Session_dwErrorCode;
 #ifdef _MSC_BUILD
 #pragma comment(lib,"XEngine_BaseLib/XEngine_BaseLib")
 #pragma comment(lib,"XEngine_BaseLib/XEngine_Algorithm")
+#pragma comment(lib,"XEngine_NetHelp/NetHelp_APIAddr.lib")
 #endif
 #endif //PCH_H

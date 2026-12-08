@@ -22,12 +22,13 @@ public:
 	~CModuleSession_ProxyRule();
 public:
 	bool ModuleSession_ProxyRule_Insert(LPCXSTR lpszIPAddr);
-	bool ModuleSession_ProxyRule_Delete(LPCXSTR lpszIPAddr);
-	bool ModuleSession_ProxyRule_Set(LPCXSTR lpszIPAddr, LPCXSTR lpszUseAddr, bool bAdd = true);
+	bool ModuleSession_ProxyRule_Delete(LPCXSTR lpszIPAddr, LPCXSTR lpszUserAddr = NULL);
+	bool ModuleSession_ProxyRule_Select(LPCXSTR lpszUserAddr, int nMode = 0, XCHAR* ptszIPAddr = NULL);
 	bool ModuleSession_ProxyRule_GetCount(LPCXSTR lpszIPAddr, int* pInt_Count);
 	bool ModuleSession_ProxyRule_GetList(SESSION_IPCONUT*** pppSt_IPCount, int* pInt_Count);
 private:
 	std::shared_mutex st_Locker;
 private:
 	std::unordered_map<xstring, std::list<SESSION_PROXYRULE> > stl_MapProxyRule;
+	std::vector<xstring> stl_ListNodeAddr;
 };

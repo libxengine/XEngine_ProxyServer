@@ -622,36 +622,41 @@ extern "C" bool ModuleSession_ProxyRule_Insert(LPCXSTR lpszIPAddr);
   类型：常量字符指针
   可空：N
   意思：输入要操作的后台服务地址
-返回值
-  类型：逻辑型
-  意思：是否成功
-备注：
-*********************************************************************/
-extern "C" bool ModuleSession_ProxyRule_Delete(LPCXSTR lpszIPAddr);
-/********************************************************************
-函数名称：ModuleSession_ProxyRule_Set
-函数功能：设置后台服务信息
- 参数.一：lpszIPAddr
+ 参数.二：lpszUserAddr
   In/Out：In
   类型：常量字符指针
-  可空：N
-  意思：输入要操作的地址
- 参数.二：lpszUseAddr
-  In/Out：In
-  类型：常量字符指针
-  可空：N
-  意思：输入使用的客户端地址
- 参数.三：bAdd
-  In/Out：In
-  类型：逻辑型
   可空：Y
-  意思：添加还是删除
+  意思：输入要操作的客户端地址,如果为NULL则删除整个服务地址
 返回值
   类型：逻辑型
   意思：是否成功
 备注：
 *********************************************************************/
-extern "C" bool ModuleSession_ProxyRule_Set(LPCXSTR lpszIPAddr, LPCXSTR lpszUseAddr, bool bAdd = true);
+extern "C" bool ModuleSession_ProxyRule_Delete(LPCXSTR lpszIPAddr, LPCXSTR lpszUserAddr = NULL);
+/********************************************************************
+函数名称：ModuleSession_ProxyRule_Select
+函数功能：选择一个后台服务地址
+ 参数.一：lpszUserAddr
+  In/Out：In
+  类型：常量字符指针
+  可空：N
+  意思：输入要插入的客户端地址
+ 参数.二：nMode
+  In/Out：In
+  类型：整数型
+  可空：Y
+  意思：插入模式
+ 参数.三：ptszIPAddr
+  In/Out：Out
+  类型：字符指针
+  可空：Y
+  意思：输出选择的后台服务地址
+返回值
+  类型：逻辑型
+  意思：是否成功
+备注：
+*********************************************************************/
+extern "C" bool ModuleSession_ProxyRule_Select(LPCXSTR lpszUserAddr, int nMode = 0, XCHAR* ptszIPAddr = NULL);
 /********************************************************************
 函数名称：ModuleSession_ProxyRule_GetCount
 函数功能：获取统计信息

@@ -44,40 +44,12 @@ bool XEngine_Proxy_Connect(LPCXSTR lpszClientAddr)
 	if (!bFound)
 	{
 		//没有匹配到
-		if (0 == st_ProxyConfig.nRuleMode)
+		if (!ModuleSession_ProxyRule_Select(lpszClientAddr, st_ProxyConfig.nRuleMode, tszIPAddr))
 		{
-			int nIPCount = 0;
-			SESSION_IPCONUT** ppSt_IPCount;
-			ModuleSession_ProxyRule_GetList(&ppSt_IPCount, &nIPCount);
-			//排序
-			ModuleHelp_APIHelp_QSort(ppSt_IPCount, nIPCount, sizeof(SESSION_IPCONUT*));
-			_tcsxcpy(tszIPAddr, ppSt_IPCount[0]->tszIPAddr);
-			_tcsxcpy(tszDstIPAddr, ppSt_IPCount[0]->tszIPAddr);
-			APIAddr_IPAddr_SegAddr(tszDstIPAddr, &nDstPort);
-			XLOG_PRINT(xhLog, XENGINE_HELPCOMPONENTS_XLOG_IN_LOGLEVEL_INFO, _X("Proxy客户端:%s,代理转发规则地址未命中,使用最小原则规则地址:%s:%d"), lpszClientAddr, tszDstIPAddr, nDstPort);
+			XLOG_PRINT(xhLog, XENGINE_HELPCOMPONENTS_XLOG_IN_LOGLEVEL_ERROR, _X("Proxy客户端:%s,代理转发规则地址未命中,使用模式:%d 选择服务器失败,错误:%lX"), lpszClientAddr, st_ProxyConfig.nRuleMode, ModuleSession_GetLastError());
+			return false;
 		}
-		else if (1 == st_ProxyConfig.nRuleMode)
-		{
-			size_t nHashValue = std::hash<xstring>{}(tszSrcIPAddr);
-			size_t nIndex = nHashValue % st_ProxyConfig.pStl_ListDestAddr->size();
-			auto stl_ListIterator = st_ProxyConfig.pStl_ListDestAddr->begin();
-			std::advance(stl_ListIterator, nIndex);
-			_tcsxcpy(tszIPAddr, stl_ListIterator->c_str());
-			_tcsxcpy(tszDstIPAddr, stl_ListIterator->c_str());
-			APIAddr_IPAddr_SegAddr(tszDstIPAddr, &nDstPort);
-			XLOG_PRINT(xhLog, XENGINE_HELPCOMPONENTS_XLOG_IN_LOGLEVEL_INFO, _X("Proxy客户端:%s,代理转发规则地址未命中,使用HASH规则,规则地址:%s:%d"), lpszClientAddr, tszDstIPAddr, nDstPort);
-		}
-		else if (2 == st_ProxyConfig.nRuleMode)
-		{
-			XNETHANDLE xhIndex = 0;
-			BaseLib_Handle_Create(&xhIndex, 0, st_ProxyConfig.pStl_ListDestAddr->size());
-			auto stl_ListIterator = st_ProxyConfig.pStl_ListDestAddr->begin();
-			std::advance(stl_ListIterator, xhIndex);
-			_tcsxcpy(tszIPAddr, stl_ListIterator->c_str());
-			_tcsxcpy(tszDstIPAddr, stl_ListIterator->c_str());
-			APIAddr_IPAddr_SegAddr(tszDstIPAddr, &nDstPort);
-			XLOG_PRINT(xhLog, XENGINE_HELPCOMPONENTS_XLOG_IN_LOGLEVEL_INFO, _X("Proxy客户端:%s,代理转发规则地址未命中,使用随机规则,规则地址:%s:%d"), lpszClientAddr, tszDstIPAddr, nDstPort);
-		}
+		XLOG_PRINT(xhLog, XENGINE_HELPCOMPONENTS_XLOG_IN_LOGLEVEL_INFO, _X("Proxy客户端:%s,代理转发规则地址未命中,使用模式:%d 选择服务器:%s"), lpszClientAddr, st_ProxyConfig.nRuleMode, tszIPAddr);
 	}
 	if (!XClient_TCPSelect_InsertEx(xhProxyClient, &xhClient, tszDstIPAddr, nDstPort, false))
 	{
@@ -86,7 +58,6 @@ bool XEngine_Proxy_Connect(LPCXSTR lpszClientAddr)
 	}
 	SocketOpt_HeartBeat_InsertAddrEx(xhProxyHeart, lpszClientAddr);
 	ModuleSession_Proxy_Insert(lpszClientAddr, tszIPAddr, xhClient);
-	ModuleSession_ProxyRule_Set(tszIPAddr, lpszClientAddr);
 	XLOG_PRINT(xhLog, XENGINE_HELPCOMPONENTS_XLOG_IN_LOGLEVEL_INFO, _X("Proxy客户端:%s,连接到服务器:%s:%d 成功"), lpszClientAddr, tszDstIPAddr, nDstPort);
 	return true;
 }

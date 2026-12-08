@@ -162,13 +162,13 @@ extern "C" bool ModuleSession_ProxyRule_Insert(LPCXSTR lpszIPAddr)
 {
 	return m_ProxyRule.ModuleSession_ProxyRule_Insert(lpszIPAddr);
 }
-extern "C" bool ModuleSession_ProxyRule_Delete(LPCXSTR lpszIPAddr)
+extern "C" bool ModuleSession_ProxyRule_Delete(LPCXSTR lpszIPAddr, LPCXSTR lpszUserAddr)
 {
-	return m_ProxyRule.ModuleSession_ProxyRule_Delete(lpszIPAddr);
+	return m_ProxyRule.ModuleSession_ProxyRule_Delete(lpszIPAddr, lpszUserAddr);
 }
-extern "C" bool ModuleSession_ProxyRule_Set(LPCXSTR lpszIPAddr, LPCXSTR lpszUseAddr, bool bAdd)
+extern "C" bool ModuleSession_ProxyRule_Select(LPCXSTR lpszUserAddr, int nMode, XCHAR* ptszIPAddr)
 {
-	return m_ProxyRule.ModuleSession_ProxyRule_Set(lpszIPAddr, lpszUseAddr, bAdd);
+	return m_ProxyRule.ModuleSession_ProxyRule_Select(lpszUserAddr, nMode, ptszIPAddr);
 }
 extern "C" bool ModuleSession_ProxyRule_GetCount(LPCXSTR lpszIPAddr, int* pInt_Count)
 {
