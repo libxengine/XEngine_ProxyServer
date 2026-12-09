@@ -14,6 +14,7 @@ bool XEngine_ProxyHTTP_Get(LPCXSTR lpszClientAddr, LPCXSTR lpszAPIName, LPCXSTR 
 		LPCXSTR lpszAPIProxy = _X("proxy");
 		LPCXSTR lpszAPIForward = _X("forward");
 		LPCXSTR lpszAPIScoks = _X("socks");
+		LPCXSTR lpszAPITunnel = _X("tunnel");
 
 		if (0 == _tcsxncmp(lpszAPIProxyRule, lpszAPIType, _tcsxlen(lpszAPIProxyRule)))
 		{
@@ -59,6 +60,17 @@ bool XEngine_ProxyHTTP_Get(LPCXSTR lpszClientAddr, LPCXSTR lpszAPIName, LPCXSTR 
 			XEngine_Network_Send(lpszClientAddr, tszSDBuffer, nSDLen, XENGINE_CLIENT_NETTYPE_HTTP);
 			BaseLib_Memory_Free((XPPPMEM)&ppSt_ListUser, nListCount);
 			XLOG_PRINT(xhLog, XENGINE_HELPCOMPONENTS_XLOG_IN_LOGLEVEL_INFO, _X("HTTP客户端:%s,转发socks 列表请求成功"), lpszClientAddr);
+		}
+		else if (0 == _tcsxncmp(lpszAPITunnel, lpszAPIType, _tcsxlen(lpszAPITunnel)))
+		{
+			//http://127.0.0.1:5400/api?function=list&type=tunnel
+			int nListCount = 0;
+			XCHAR** ppSt_ListUser;
+			ModuleSession_Tunnel_List(&ppSt_ListUser, &nListCount);
+			ModuleProtocol_Packet_GetIPAddrList(tszSDBuffer, &nSDLen, &ppSt_ListUser, nListCount);
+			XEngine_Network_Send(lpszClientAddr, tszSDBuffer, nSDLen, XENGINE_CLIENT_NETTYPE_HTTP);
+			BaseLib_Memory_Free((XPPPMEM)&ppSt_ListUser, nListCount);
+			XLOG_PRINT(xhLog, XENGINE_HELPCOMPONENTS_XLOG_IN_LOGLEVEL_INFO, _X("HTTP客户端:%s,转发tunnel 列表请求成功"), lpszClientAddr);
 		}
 		else
 		{
