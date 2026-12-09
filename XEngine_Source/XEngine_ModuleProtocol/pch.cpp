@@ -54,3 +54,7 @@ extern "C" bool ModuleProtocol_Parse_ForwardBind(LPCXSTR lpszMsgBuffer, int nMsg
 {
 	return m_ProtocolParse.ModuleProtocol_Parse_ForwardBind(lpszMsgBuffer, nMsgLen, ptszSrcAddr, ptszDstAddr);
 }
+extern "C" bool ModuleProtocol_Parse_Proxy(LPCXSTR lpszMsgBuffer, int nMsgLen, XCHAR* ptszSrcAddr, XCHAR* ptszDstAddr, int* pInt_Type)
+{
+	return m_ProtocolParse.ModuleProtocol_Parse_Proxy(lpszMsgBuffer, nMsgLen, ptszSrcAddr, ptszDstAddr, pInt_Type);
+}

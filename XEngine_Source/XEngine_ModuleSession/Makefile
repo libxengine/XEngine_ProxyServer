@@ -4,7 +4,7 @@ FILEEXT =
 LIBFLAG = 
 LOADHDR = -I ./
 LOADSO = 
-LIB = -lXEngine_BaseLib -lXEngine_Algorithm
+LIB = -lXEngine_BaseLib -lXEngine_Algorithm -lNetHelp_APIAddr
 LIBEX = 
 OBJECTS = ModuleSession_Forward.o ModuleSession_Socks.o ModuleSession_Tunnel.o ModuleSession_Proxy.o ModuleSession_ProxyRule.o pch.o
 

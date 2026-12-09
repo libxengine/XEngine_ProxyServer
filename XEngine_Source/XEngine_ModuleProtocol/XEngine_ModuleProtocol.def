@@ -9,3 +9,4 @@ EXPORTS
 	ModuleProtocol_Packet_GetIPAddrList
 
 	ModuleProtocol_Parse_ForwardBind
+	ModuleProtocol_Parse_Proxy
