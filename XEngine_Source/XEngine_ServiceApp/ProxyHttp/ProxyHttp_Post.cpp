@@ -1,6 +1,6 @@
 ﻿#include "../XEngine_Hdr.h"
 
-bool XEngine_ProxyHTTP_Post(LPCXSTR lpszClientAddr, LPCXSTR lpszAPIName, LPCXSTR lpszAPIType, LPCXSTR lpszMsgBuffer, int nMsgLen)
+bool XEngine_ProxyHTTP_Post(LPCXSTR lpszClientAddr, LPCXSTR lpszAPIType, LPCXSTR lpszAPIName, LPCXSTR lpszMsgBuffer, int nMsgLen)
 {
 	int nSDLen = 0;
 	LPCXSTR lpszAPIInsert = _X("insert");
@@ -12,6 +12,7 @@ bool XEngine_ProxyHTTP_Post(LPCXSTR lpszClientAddr, LPCXSTR lpszAPIName, LPCXSTR
 	{
 		if (0 == _tcsxncmp(lpszAPIInsert, lpszAPIName, _tcsxlen(lpszAPIInsert)))
 		{
+			//http://127.0.0.1:5400/api?function=proxy&type=insert
 			int nType = 0;
 			XCHAR tszSrcAddr[XPATH_MIN] = {};
 			XCHAR tszDstAddr[XPATH_MIN] = {};
@@ -40,11 +41,13 @@ bool XEngine_ProxyHTTP_Post(LPCXSTR lpszClientAddr, LPCXSTR lpszAPIName, LPCXSTR
 				XLOG_PRINT(xhLog, XENGINE_HELPCOMPONENTS_XLOG_IN_LOGLEVEL_ERROR, _X("HTTP客户端:%s,代理转发插入失败,负载内容错误:%s"), lpszClientAddr, lpszMsgBuffer);
 				return false;
 			}
-			XLOG_PRINT(xhLog, XENGINE_HELPCOMPONENTS_XLOG_IN_LOGLEVEL_INFO, _X("HTTP客户端:%s,代理转发插入成功,设置转发地址:%s-%s"), lpszClientAddr, tszSrcAddr, tszDstAddr);
+			ModuleProtocol_Packet_Comm(tszSDBuffer, &nSDLen);
+			XEngine_Network_Send(lpszClientAddr, tszSDBuffer, nSDLen, XENGINE_CLIENT_NETTYPE_HTTP);
+			XLOG_PRINT(xhLog, XENGINE_HELPCOMPONENTS_XLOG_IN_LOGLEVEL_INFO, _X("HTTP客户端:%s,代理转发插入成功,类型:%d,设置转发地址:%s-%s"), lpszClientAddr, nType, tszSrcAddr, tszDstAddr);
 		}
 		else if (0 == _tcsxncmp(lpszAPIDelete, lpszAPIName, _tcsxlen(lpszAPIDelete)))
 		{
-			// Handle delete API
+			//http://127.0.0.1:5400/api?function=proxy&type=delete
 			int nType = 0;
 			XCHAR tszSrcAddr[XPATH_MIN] = {};
 			XCHAR tszDstAddr[XPATH_MIN] = {};
@@ -80,7 +83,9 @@ bool XEngine_ProxyHTTP_Post(LPCXSTR lpszClientAddr, LPCXSTR lpszAPIName, LPCXSTR
 				XLOG_PRINT(xhLog, XENGINE_HELPCOMPONENTS_XLOG_IN_LOGLEVEL_ERROR, _X("HTTP客户端:%s,代理转发删除失败,负载内容错误:%s"), lpszClientAddr, lpszMsgBuffer);
 				return false;
 			}
-			XLOG_PRINT(xhLog, XENGINE_HELPCOMPONENTS_XLOG_IN_LOGLEVEL_INFO, _X("HTTP客户端:%s,代理转发删除成功,删除转发地址:%s-%s"), lpszClientAddr, tszSrcAddr, tszDstAddr);
+			ModuleProtocol_Packet_Comm(tszSDBuffer, &nSDLen);
+			XEngine_Network_Send(lpszClientAddr, tszSDBuffer, nSDLen, XENGINE_CLIENT_NETTYPE_HTTP);
+			XLOG_PRINT(xhLog, XENGINE_HELPCOMPONENTS_XLOG_IN_LOGLEVEL_INFO, _X("HTTP客户端:%s,代理转发删除成功,类型:%d,删除转发地址:%s-%s"), lpszClientAddr, nType, tszSrcAddr, tszDstAddr);
 		}
 	}
 	else
