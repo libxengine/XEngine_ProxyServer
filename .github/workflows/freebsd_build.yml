@@ -82,6 +82,6 @@ jobs:
       - name: Upload folder as artifact
         uses: actions/upload-artifact@v7
         with:
-          name: XEngine_ProxyServiceApp-Ubuntu_22.04_x86-64
+          name: XEngine_ProxyServiceApp-FreeBSD_${{ matrix.version }}_${{ matrix.artifact }}
           path: XEngine_Release/
           retention-days: 1
