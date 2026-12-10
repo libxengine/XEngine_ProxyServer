@@ -1,3 +1,23 @@
+XEngine_ProxyServer V1.20.0.1001
+
+ci:增加freebsd debian-arm64 ubuntu26.04
+ci:使用token获最后版本
+ci:删除mac-intel
+增加:socks和tunnel列表查询支持
+增加:http接口proxy的insert和delete操作支持
+更新:依赖库
+修改:proxy选择模式使用内部会话函数替代
+修正:重载配置问题
+
+ci:freebsd build support
+ci:use token get last version
+ci:delete mac intel build and add ubuntu26.04 and debian arm64 build
+added:socks and tunnel list query for http get
+added:proxy rule insert and delete support for http post
+update:depend library
+modify:The selection mode for proxy forwarding is integrated into the session module.
+fixed:reload rule configure problem
+======================================================================================
 XEngine_ProxyServer V1.19.0.1001
 
 ci:更新了依赖版本

@@ -6,5 +6,7 @@ EXPORTS
 	ModuleProtocol_Packet_Comm
 	ModuleProtocol_Packet_ForwardList
 	ModuleProtocol_Packet_GetProxyRuleList
+	ModuleProtocol_Packet_GetIPAddrList
 
 	ModuleProtocol_Parse_ForwardBind
+	ModuleProtocol_Parse_Proxy

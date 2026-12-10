@@ -282,6 +282,16 @@ bool CModuleConfigure_Json::ModuleConfigure_Json_ProxyFile(LPCXSTR lpszConfigFil
 		Config_dwErrorCode = ERROR_MODULE_CONFIGURE_JSON_PARSE;
 		return false;
 	}
+	if (NULL != pSt_ServerConfig->pStl_ListDestAddr)
+	{
+		delete pSt_ServerConfig->pStl_ListDestAddr;
+		pSt_ServerConfig->pStl_ListDestAddr = NULL;
+	}
+	if (NULL != pSt_ServerConfig->pStl_ListRuleAddr)
+	{
+		delete pSt_ServerConfig->pStl_ListRuleAddr;
+		pSt_ServerConfig->pStl_ListRuleAddr = NULL;
+	}
 	pSt_ServerConfig->pStl_ListRuleAddr = new list<xstring>;
 	pSt_ServerConfig->pStl_ListDestAddr = new list<xstring>;
 

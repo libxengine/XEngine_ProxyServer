@@ -22,15 +22,27 @@ jobs:
       matrix:
         include:
           - arch: amd64
-            runner: ubuntu-24.04
+            runner: ubuntu-26.04
             platform: linux/amd64
             artifact: x86-64
             name: bookworm
             version: 12
           - arch: amd64
-            runner: ubuntu-24.04
+            runner: ubuntu-26.04
             platform: linux/amd64
             artifact: x86-64
+            name: trixie
+            version: 13
+          - arch: arm64
+            runner: ubuntu-26.04-arm
+            platform: linux/arm64
+            artifact: Arm64
+            name: bookworm
+            version: 12
+          - arch: arm64
+            runner: ubuntu-26.04-arm
+            platform: linux/arm64
+            artifact: Arm64
             name: trixie
             version: 13
 
@@ -62,7 +74,7 @@ jobs:
 
       - name: install xengine library
         run: |
-            latest_tag=$(curl -s https://api.github.com/repos/libxengine/libxengine/releases/latest | jq -r .tag_name)
+            latest_tag=$(curl -s -H "Authorization: Bearer ${{ github.token }}" https://api.github.com/repos/libxengine/libxengine/releases/latest | jq -r .tag_name)
             wget https://github.com/libxengine/libxengine/releases/download/$latest_tag/XEngine_Debian_${{ matrix.version }}_${{ matrix.artifact }}.zip
             unzip ./XEngine_Debian_${{ matrix.version }}_${{ matrix.artifact }}.zip -d ./XEngine_Debian_${{ matrix.version }}_${{ matrix.artifact }}
             cd XEngine_Debian_${{ matrix.version }}_${{ matrix.artifact }}
@@ -88,6 +100,6 @@ jobs:
       - name: Upload folder as artifact
         uses: actions/upload-artifact@v7
         with:
-          name: XEngine_ProxyServiceApp-Debian_${{ matrix.version }}_x86-64
+          name: XEngine_ProxyServiceApp-Debian_${{ matrix.version }}_${{ matrix.artifact }}
           path: XEngine_Release/
           retention-days: 1

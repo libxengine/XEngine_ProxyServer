@@ -109,12 +109,41 @@ extern "C" bool ModuleProtocol_Packet_ForwardList(XCHAR* ptszMsgBuffer, int* pIn
 备注：
 *********************************************************************/
 extern "C" bool ModuleProtocol_Packet_GetProxyRuleList(XCHAR* ptszMSGBuffer, int* pInt_MSGLen, SESSION_IPCONUT*** pppSt_IPCount, int nListCount);
+/********************************************************************
+函数名称：ModuleProtocol_Packet_GetIPAddrList
+函数功能：获取IP地址列表
+ 参数.一：ptszMSGBuffer
+  In/Out：Out
+  类型：字符指针
+  可空：N
+  意思：输出封装好的包
+ 参数.二：pInt_MSGLen
+  In/Out：Out
+  类型：整数型指针
+  可空：N
+  意思：输出封装大小
+ 参数.三：pppSt_IPListAddr
+  In/Out：In
+  类型：三级指针
+  可空：N
+  意思：输入要处理的列表
+ 参数.四：nListCount
+  In/Out：In
+  类型：整数型
+  可空：N
+  意思：输入列表个数
+返回值
+  类型：逻辑型
+  意思：是否成功
+备注：
+*********************************************************************/
+extern "C" bool ModuleProtocol_Packet_GetIPAddrList(XCHAR* ptszMSGBuffer, int* pInt_MSGLen, XCHAR*** pppSt_IPListAddr, int nListCount);
 /************************************************************************/
 /*                        解析导出函数                                  */
 /************************************************************************/
 /********************************************************************
 函数名称：ModuleProtocol_Parse_ForwardBind
-函数功能：转发协议封装请求
+函数功能：转发协议解析
  参数.一：lpszMsgBuffer
   In/Out：In
   类型：常量字符指针
@@ -141,3 +170,37 @@ extern "C" bool ModuleProtocol_Packet_GetProxyRuleList(XCHAR* ptszMSGBuffer, int
 备注：
 *********************************************************************/
 extern "C" bool ModuleProtocol_Parse_ForwardBind(LPCXSTR lpszMsgBuffer, int nMsgLen, XCHAR * ptszSrcAddr, XCHAR * ptszDstAddr);
+/********************************************************************
+函数名称：ModuleProtocol_Parse_Proxy
+函数功能：代理协议解析
+ 参数.一：lpszMsgBuffer
+  In/Out：In
+  类型：常量字符指针
+  可空：N
+  意思：输入要解析的缓冲区
+ 参数.二：nMsgLen
+  In/Out：In
+  类型：整数型
+  可空：N
+  意思：输入解析的大小
+ 参数.三：ptszSrcAddr
+  In/Out：Out
+  类型：字符指针
+  可空：N
+  意思：输出解析的原始地址
+ 参数.四：ptszDstAddr
+  In/Out：Out
+  类型：字符指针
+  可空：N
+  意思：输出解析的目的地址
+ 参数.五：pInt_Type
+  In/Out：Out
+  类型：整数型指针
+  可空：N
+  意思：输出解析的类型
+返回值
+  类型：逻辑型
+  意思：是否成功
+备注：
+*********************************************************************/
+extern "C" bool ModuleProtocol_Parse_Proxy(LPCXSTR lpszMsgBuffer, int nMsgLen, XCHAR* ptszSrcAddr, XCHAR* ptszDstAddr, int* pInt_Type);

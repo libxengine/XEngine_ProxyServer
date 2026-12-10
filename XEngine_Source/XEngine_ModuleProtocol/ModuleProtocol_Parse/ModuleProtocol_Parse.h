@@ -18,5 +18,6 @@ public:
 	~CModuleProtocol_Parse();
 public:
 	bool ModuleProtocol_Parse_ForwardBind(LPCXSTR lpszMsgBuffer, int nMsgLen, XCHAR* ptszSrcAddr, XCHAR* ptszDstAddr);
+	bool ModuleProtocol_Parse_Proxy(LPCXSTR lpszMsgBuffer, int nMsgLen, XCHAR* ptszSrcAddr, XCHAR* ptszDstAddr, int* pInt_Type);
 private:
 };
